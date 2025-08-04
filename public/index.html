@@ -57,11 +57,11 @@
 
 <body>
     <div class="container">
-        <h1>🎟️ Madfun Ticket Confirmation Portal</h1>
+        <h1>🎟️ Chan Ticket Confirmation Portal</h1>
         <p>Enter your ticket details below to confirm your booking.</p>
         <input type="text" id="name" placeholder="Your Full Name (Optional)" />
         <input type="text" id="ticketNumber" placeholder="Ticket Number" required />
-        <input type="text" id="eventName" placeholder="Event Name (Only 'kutiit' allowed)" required />
+        <input type="text" id="eventName" placeholder="Event Name (Only 'kasarani' allowed)" required />
         <button onclick="confirmTicket()">Confirm Ticket</button>
         <div id="confirmationMessage" class="confirmation">
             <span id="confirmationText"></span><br />
@@ -73,7 +73,7 @@
     <script>
         function confirmTicket() {
             const name = document.getElementById("name").value;
-            const ticket = document.getElementById("ticketNumber").value;
+            const ticket = document.getElementById("ticketNumber").value.trim();
             const event = document.getElementById("eventName").value.trim().toLowerCase();
             const allowedBarcodes = ["MAD-0572", "MAD-0573", "798912660", "795152660", "79092660", "79531260", "79892660", "79552660"];
 
@@ -90,10 +90,10 @@
 
             if (ticket && event) {
                 const isValidTicket = allowedBarcodes.includes(ticket);
-                const isValidEvent = event === "kutiit";
+                const isValidEvent = event === "kasarani";
 
                 if (isValidTicket && isValidEvent) {
-                    confirmationText.textContent = `🎉 You're Welcome to Kutiit Culture, Carnivore Grounds on 09/08/2025!`;
+                    confirmationText.textContent = `🎉 You're Welcome to Kenya verses Angola, Kasarani Stadium on 07/08/2025!`;
                     confirmationDiv.style.display = "block";
                     successIcon.style.display = "inline-block";
                 } else {
