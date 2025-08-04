@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Madfun Ticket Confirmation Portal</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/747/747310.png" type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        
+        input,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        
+        .confirmation {
+            display: none;
+            color: green;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .error {
+            display: none;
+            color: red;
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        #successIcon {
+            display: none;
+            width: 100px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎟️ Madfun Ticket Confirmation Portal</h1>
+        <p>Enter your ticket details below to confirm your booking.</p>
+        <input type="text" id="name" placeholder="Your Full Name (Optional)" />
+        <input type="text" id="ticketNumber" placeholder="Ticket Number" required />
+        <input type="text" id="eventName" placeholder="Event Name (Only 'kutiit' allowed)" required />
+        <button onclick="confirmTicket()">Confirm Ticket</button>
+        <div id="confirmationMessage" class="confirmation">
+            <span id="confirmationText"></span><br />
+            <img id="successIcon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Yes_Check_Circle.svg/2048px-Yes_Check_Circle.svg.png" alt="Success Icon" />
+        </div>
+        <div id="errorMessage" class="error"></div>
+    </div>
+
+    <script>
+        function confirmTicket() {
+            const name = document.getElementById("name").value;
+            const ticket = document.getElementById("ticketNumber").value;
+            const event = document.getElementById("eventName").value.trim().toLowerCase();
+            const allowedBarcodes = ["MAD-0572", "MAD-0573", "798912660", "795152660", "79092660", "79531260", "79892660", "79552660"];
+
+            const confirmationDiv = document.getElementById("confirmationMessage");
+            const confirmationText = document.getElementById("confirmationText");
+            const errorDiv = document.getElementById("errorMessage");
+            const successIcon = document.getElementById("successIcon");
+
+            // Reset displays
+            confirmationDiv.style.display = "none";
+            confirmationText.textContent = "";
+            errorDiv.style.display = "none";
+            successIcon.style.display = "none";
+
+            if (ticket && event) {
+                const isValidTicket = allowedBarcodes.includes(ticket);
+                const isValidEvent = event === "kutiit";
+
+                if (isValidTicket && isValidEvent) {
+                    confirmationText.textContent = `🎉 You're Welcome to Kutiit Culture, Carnivore Grounds on 09/08/2025!`;
+                    confirmationDiv.style.display = "block";
+                    successIcon.style.display = "inline-block";
+                } else {
+                    errorDiv.style.display = "block";
+                    errorDiv.textContent = "❌ Tickets not found.";
+                }
+            } else {
+                alert("Please fill in ticket number and event name.");
+            }
+        }
+    </script>
+</body>
+
+</html>
